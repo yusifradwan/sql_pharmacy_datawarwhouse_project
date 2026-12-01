@@ -1,5 +1,3 @@
-# Pharmacy_Data_Warehouse_Project
-
 # Pharmacy Data Warehouse and Analytics Project
 
 Welcome to the **Pharmacy Data Warehouse and Analytics Project** repository! 🚀
