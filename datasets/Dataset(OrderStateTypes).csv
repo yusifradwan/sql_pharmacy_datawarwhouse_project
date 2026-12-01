@@ -1,0 +1,45 @@
+Id,StateName,OrderStateTypeId
+1,New,1
+2,Transcribed,2
+3,Dispensed,3
+4,Delivered,4
+5,Canceled,5
+6,Viewed,6
+7,Accepted,7
+8,Rejected By Pharmacy,8
+9,Ready for Pickup,9
+10,PickedUp,10
+11,Rejected By Delivery,11
+12,Assigned To Courier,12
+13,Courier Ended Shift,13
+14,Assigned To Pharmacy,14
+15,Rejected By Vezeeta,15
+17,Scheduled By Vezeeta,16
+18,Pending Ins. Approval,17
+19,Ins. Approved,18
+20,Pay. Pending,19
+21,Pay. Processing,20
+22,Pay. Success,21
+23,Pay. Failed,22
+24,Initial Pharmacy Assign,23
+25,Procurement,24
+26,Procurement Success,25
+27,Received,26
+28,Ready To Be Processed,27
+29,Preparation Call And Itemization,28
+30,Preparation Completed,29
+31,Lab Assigned,30
+32,Chemist Assigned,31
+33,Chemist On His Way,32
+34,Ready To Collect Sample,33
+35,Sample Collected,34
+36,Sample Dropped,35
+37,Results Sent,36
+38,Cancelled,37
+39,Scheduled,38
+40,Getting Items,39
+41,Waiting for Approval,40
+88,Selecting Alternatives,41
+92,Items Updated,42
+96,Items Not Updated,43
+100,Confirmed,44
