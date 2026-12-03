@@ -17,23 +17,14 @@ IF OBJECT_ID('silver.pharmacy', 'U') IS NULL
 BEGIN
     CREATE TABLE silver.pharmacy
     (
-       Pharmacy_Id       INT,
-       Pharmacy_Key     NVARCHAR(50) NOT NULL PRIMARY KEY,
-       CreatedOn   DATE NULL,
-        TestFlag    INT
+       Pharmacy_Key       INT NOT NULL PRIMARY KEY,
+       PharmacyBisKey     NVARCHAR(200) NOT NULL ,
+       CreatedOn   DATE NOT NULL,
+        TestFlag    BIT NOT NULL DEFAULT 0
     );
 END;
 
-IF OBJECT_ID('silver.pharmacy', 'U') IS NULL
-BEGIN
-    CREATE TABLE silver.pharmacy
-    (
-        Pharmacy_Key  NVARCHAR(60) NOT NULL PRIMARY KEY,
-        Pharmacy_Id   INT          NULL,
-        CreatedOn     DATE         NULL
-    );
-END;
-GO
+
 -- ============================================================
 -- 2. ORDERS
 -- ============================================================
@@ -85,9 +76,9 @@ IF OBJECT_ID('silver.OrderStateTypes', 'U') IS NULL
 BEGIN
     CREATE TABLE silver.OrderStateTypes
     (
-        Id                  INT,
-        StateName           NVARCHAR(50),
-        OrderStateTypeId    INT  NOT NULL PRIMARY KEY
+        Order_Key                  INT NOT NULL PRIMARY KEY,
+        StateName           NVARCHAR(50) NOT NULL,
+        OrderStateTypeId    INT  NOT NULL 
     );
 END;
 
@@ -102,13 +93,35 @@ GO
 CREATE TABLE silver.OrderState
 (
     Id                INT          NOT NULL PRIMARY KEY,
+    DateKey              INT NOT NULL,
     [TimeStamp]       DATETIME2(0) NULL,
     OrderStateTypeId  INT          NULL,
     OrderId           INT          NULL,
-    [Key]             NVARCHAR(60) NULL,
-    ScheduledTo       Int NULL
+    StatusBizKey           NVARCHAR(200) NULL,
+    ScheduledDateKey      Int NOT NULL
+
+
+            CONSTRAINT FK_FactStatus_Date
+            FOREIGN KEY (DateKey)
+            REFERENCES silver.DimDate(DateKey),
+
+        -- ملحوظة: DimDate مرتين في نفس الـ Fact (تاريخ الحدث + تاريخ الجدولة).
+        -- ده اسمه Role-Playing Dimension: نفس الجدول بيلعب أكتر من دور.
+        CONSTRAINT FK_FactStatus_SchedDate
+            FOREIGN KEY (ScheduledDateKey)
+            REFERENCES silver.DimDate(DateKey),
+
 );
 GO
+
+/*
+        CASE
+            WHEN os.ScheduledTo IS NOT NULL
+            THEN CONVERT(INT, CONVERT(VARCHAR(8), os.ScheduledTo, 112))
+            ELSE NULL
+        END AS ScheduledDateKey,
+
+*/
 
 -- ============================================================
 -- 5. Client
@@ -124,3 +137,28 @@ BEGIN
     );
 END;
 GO
+
+-- ============================================================
+-- 6 . Date 
+-- ============================================================
+
+IF OBJECT_ID('silver.DimDate', 'U') IS NULL
+BEGIN
+    CREATE TABLE silver.DimDate
+    (
+        DateKey        INT           NOT NULL PRIMARY KEY,  -- الشكل YYYYMMDD مثلاً 20240115
+        FullDate       DATE          NOT NULL,              -- التاريخ الكامل
+        DayOfMonth     TINYINT       NOT NULL,              -- رقم اليوم في الشهر (1-31)
+        DayName        NVARCHAR(20)  NOT NULL,              -- اسم اليوم
+        WeekOfYear     TINYINT       NOT NULL,              -- رقم الأسبوع في السنة
+        MonthNumber    TINYINT       NOT NULL,              -- رقم الشهر (1-12)
+        MonthName      NVARCHAR(20)  NOT NULL,              -- اسم الشهر
+        Quarter        TINYINT       NOT NULL,              -- الربع (1-4)
+        Year           SMALLINT      NOT NULL,              -- السنة
+        IsWeekend      BIT           NOT NULL               -- 1 = إجازة نهاية الأسبوع
+    );
+END
+GO
+
+
+
